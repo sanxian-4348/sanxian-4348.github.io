@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue';
 import SiteFooter from './components/SiteFooter.vue';
-import InkKoi from './components/InkKoi.vue';
+import PixelCats from './components/PixelCats.vue';
 
 // 點擊連結時的小動畫
 function onClick(event) {
@@ -18,7 +18,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClick));
 </script>
 
 <template>
-    <InkKoi />
+    <PixelCats />
     <RouterView :key="$route.path" />
     <SiteFooter />
 </template>
