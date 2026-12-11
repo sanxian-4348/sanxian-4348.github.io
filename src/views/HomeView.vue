@@ -54,7 +54,6 @@ const contactNumber = sections.length + 2;
         <div class="about-grid">
             <div class="about-text">
                 <p style="margin-bottom: 12px;">{{ t(about.schoolPrefix) }}<b>{{ t(about.school) }}</b></p>
-                <p style="color: var(--ink-gray);">{{ t(about.intro) }}</p>
                 <div class="certifications">
                     <span class="sidebar-title">CERTIFICATIONS</span>
                     <ul class="certification-list">

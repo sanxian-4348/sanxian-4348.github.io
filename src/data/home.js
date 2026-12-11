@@ -26,10 +26,6 @@ export const about = {
         zh: '雲林科技大學智慧機器人學士學位學程(智慧跨域技優專班)',
         en: "the Intelligent Robotics Bachelor's Program at National Yunlin University of Science and Technology.",
     },
-    intro: {
-        zh: '對於軟體開發和硬體整合有濃厚興趣，持續學習新的技術和工具。',
-        en: 'Deeply interested in software development and hardware integration, and continually learning new technologies and tools.',
-    },
     certifications: [
         { zh: '電腦硬體裝修乙級', en: 'Computer Hardware Repair - Level B' },
         { zh: '數位電子乙級', en: 'Digital Electronics - Level B' },
