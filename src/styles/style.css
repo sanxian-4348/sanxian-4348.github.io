@@ -492,8 +492,12 @@
             grid-row: span 2;
         }
 
-        .photo-frame img {
+        .photo-frame img,
+        .photo-frame video,
+        .photo-frame iframe {
             display: block;
+            border: 0;
+            background-color: #000;
             width: 100%;
             height: 100%;
             min-height: 360px;
@@ -941,7 +945,9 @@
                 grid-row: auto;
             }
 
-            .photo-frame img {
+            .photo-frame img,
+            .photo-frame video,
+            .photo-frame iframe {
                 min-height: 260px;
             }
 

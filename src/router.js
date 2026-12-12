@@ -3,10 +3,12 @@ import HomeView from './views/HomeView.vue';
 import DirectoryView from './views/DirectoryView.vue';
 import ProblemView from './views/ProblemView.vue';
 import ActivityView from './views/ActivityView.vue';
+import FireDanceView from './views/FireDanceView.vue';
 import NotFoundView from './views/NotFoundView.vue';
 import { directories } from './data/directories.js';
 import { problems } from './data/problems.js';
 import { activities } from './data/activities.js';
+import { fireDance } from './data/fireDance.js';
 
 const SITE_TITLE = 'Sanxian - Ink & Code';
 
@@ -48,6 +50,7 @@ const routes = [
     ...pageRoutes(directories, DirectoryView),
     ...pageRoutes(problems, ProblemView),
     ...pageRoutes(activities, ActivityView),
+    ...pageRoutes(fireDance, FireDanceView),
     ...Object.entries(legacy).map(([path, redirect]) => ({ path, redirect })),
     { path: '/:pathMatch(.*)*', component: NotFoundView, meta: { title: `找不到頁面 - Sanxian` } },
 ];
