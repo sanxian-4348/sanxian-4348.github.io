@@ -98,8 +98,18 @@ body::after {
 .project-meta,
 .photo-frame figcaption span,
 .photo-placeholder span,
+.step-number,
+.problem-label,
+.code-panel-header,
 footer {
     font-family: 'Caveat', 'LXGW WenKai TC', cursive;
+}
+
+.step-number,
+.problem-label {
+    color: var(--nb-red);
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
 }
 
 .section-title,
@@ -496,14 +506,96 @@ footer::before {
     }
 }
 
-@media (max-width: 640px) {
-    .hero h1::after,
-    .about-sidebar::after {
+/* ---------- 手機 ---------- */
+@media (max-width: 650px) {
+    body {
+        padding: 22px 18px 40px;
+        font-size: 1rem;
+    }
+
+    /* 頁首：第一排 logo + 兩顆按鈕，第二排導覽列可以左右滑 */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 12px 8px;
+        margin-bottom: 26px;
+        padding-bottom: 12px;
+    }
+
+    .logo {
+        font-size: 1.55rem;
+        line-height: 1.2;
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 4px 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 -18px;
+        padding: 2px 18px 4px;
+        mask-image: linear-gradient(90deg, #000 88%, transparent);
+    }
+
+    header nav::-webkit-scrollbar {
         display: none;
     }
 
+    header nav a {
+        white-space: nowrap;
+        flex: 0 0 auto;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero h1::after {
+        display: none;
+    }
+
+    /* 卡片在手機上擺正，邊緣才整齊 */
+    .project-card:nth-child(odd),
+    .project-card:nth-child(even) {
+        transform: none;
+    }
+
+    .projects-grid {
+        gap: 26px;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    /* 關於我：拍立得置中，註記放在照片右邊 */
     .about-sidebar {
         border-left: none;
+        border-top: 2px dashed var(--muted-ink);
+    }
+
+    .about-sidebar::before {
+        left: 50%;
+        margin-left: -40px;
+        top: 12px;
+    }
+
+    .profile-photo {
+        margin: 8px auto 26px;
+        max-width: 200px;
+    }
+
+    .about-sidebar::after {
+        top: 90px;
+        right: 2px;
+    }
+
+    .certification-list {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -514,4 +606,19 @@ html:lang(en) .hero h1::after {
 
 html:lang(en) .about-sidebar::after {
     content: "that's me ↑";
+}
+
+/* 解題頁的題目框、程式碼框也改成手畫框 */
+.io-box,
+.problem-box {
+    border: 2px solid var(--border-ink);
+    border-radius: var(--wobble);
+}
+
+.io-box:nth-child(even) {
+    border-radius: var(--wobble-2);
+}
+
+.code-panel {
+    border-radius: 14px 6px 16px 8px / 8px 16px 6px 14px;
 }

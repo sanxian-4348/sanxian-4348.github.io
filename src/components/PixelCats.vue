@@ -185,6 +185,10 @@ function randomSpot() {
     const y = rand(m + 40, Math.max(m + 41, height - m));
     // 寬螢幕時，大多待在內容兩側的空白處，比較不會擋到文字
     const gutter = (width - CONTENT_WIDTH) / 2;
+    // 手機：沒有兩側空白，就讓貓待在畫面最底部，像走在地板上，不擋到文字
+    if (width < 700) {
+        return { x: rand(m, Math.max(m + 1, width - m)), y: height - rand(16, 26) };
+    }
     if (gutter > 110 && Math.random() < 0.8) {
         const x = rand(m, gutter - m);
         return { x: Math.random() < 0.5 ? x : width - x, y };
