@@ -1,0 +1,508 @@
+/**
+ * 工程筆記本／手繪風：疊在 style.css 之上。
+ * 淺色：米白點格筆記本 + 藍黑原子筆 + 螢光筆 + 紅筆訂正；深色：黑色筆記本 + 白色中性筆。
+ * 字體：霞鶩文楷 TC（內文）、Caveat（英文手寫標註）。
+ */
+
+:root {
+    --bg-paper: #1d2025;
+    --ink-black: #efede6;
+    --ink-gray: #cbc8bf;
+    --border-ink: #efede6;
+    --surface-paper: #262a30;
+    --muted-ink: #8f939c;
+    --soft-paper: #30353c;
+    --nb-dot: rgba(255, 255, 255, 0.1);
+    --nb-hl: rgba(255, 214, 64, 0.38);
+    --nb-hl-green: rgba(120, 230, 160, 0.3);
+    --nb-red: #ff8a7d;
+    --nb-margin: rgba(255, 138, 125, 0.35);
+    --nb-tape: rgba(255, 240, 190, 0.22);
+    --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --wobble-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+:root[data-theme="light"] {
+    --bg-paper: #fbf8f0;
+    --ink-black: #1f2a44;
+    --ink-gray: #3b4560;
+    --border-ink: #1f2a44;
+    --surface-paper: #fffdf7;
+    --muted-ink: #7b8197;
+    --soft-paper: #f1ece0;
+    --nb-dot: rgba(31, 42, 68, 0.16);
+    --nb-hl: #ffe680;
+    --nb-hl-green: #c3f0cf;
+    --nb-red: #d6453d;
+    --nb-margin: rgba(214, 69, 61, 0.35);
+    --nb-tape: rgba(255, 236, 170, 0.7);
+}
+
+html {
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(var(--nb-dot) 1.2px, transparent 1.4px);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+}
+
+body {
+    background-color: transparent;
+    font-family: 'LXGW WenKai TC', 'Noto Sans TC', sans-serif;
+    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+}
+
+/* 筆記本左側紅色邊線 + 活頁孔 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 450px);
+    width: 2px;
+    background-color: var(--nb-margin);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 18px;
+    width: 18px;
+    background-image: radial-gradient(circle, var(--soft-paper) 7px, transparent 7.5px),
+        radial-gradient(circle, var(--muted-ink) 8px, transparent 8.5px);
+    background-size: 18px 120px;
+    background-position: 0 40px;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
+}
+
+::selection {
+    background: var(--nb-hl);
+    color: var(--ink-black);
+}
+
+/* 英文標註用手寫字 */
+.logo,
+.hero-subtitle-top,
+.project-num,
+.sidebar-title,
+.directory-heading,
+.directory-status,
+.world-meta,
+.problem-meta,
+.project-meta,
+.photo-frame figcaption span,
+.photo-placeholder span,
+footer {
+    font-family: 'Caveat', 'LXGW WenKai TC', cursive;
+}
+
+.section-title,
+.intro-brand,
+.language-toggle,
+.tag-item {
+    font-family: 'LXGW WenKai TC', 'Caveat', sans-serif;
+}
+
+/* 開場 */
+.intro-brand {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 6rem;
+    letter-spacing: 0.04em;
+    border-right-width: 3px;
+    border-radius: 2px;
+}
+
+/* 頁首 */
+header {
+    border-bottom: none;
+    align-items: center;
+    position: relative;
+}
+
+header::after,
+.section-divider,
+footer::before {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 4 Q 7.5 0.5 15 4 T 30 4 T 45 4 T 60 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    bottom: -4px;
+    height: 8px;
+    background-color: var(--border-ink);
+    -webkit-mask: var(--wave) repeat-x center / 60px 8px;
+    mask: var(--wave) repeat-x center / 60px 8px;
+}
+
+.logo {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    transform: rotate(-2deg);
+}
+
+nav a {
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+nav a:hover {
+    color: var(--ink-black);
+    border-bottom: none;
+    background: linear-gradient(100deg, transparent 2%, var(--nb-hl) 4%, var(--nb-hl) 96%, transparent 98%) bottom / 100% 55% no-repeat;
+}
+
+.theme-toggle,
+.language-toggle {
+    background-color: var(--surface-paper);
+    border: 2px solid var(--border-ink);
+    border-radius: var(--wobble);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible,
+.language-toggle:hover,
+.language-toggle:focus-visible {
+    background-color: var(--nb-hl);
+    color: var(--ink-black);
+    transform: rotate(-4deg);
+}
+
+/* Hero */
+.hero,
+.world-hero,
+.project-hero,
+.coding-hero {
+    border-bottom: 2px dashed var(--muted-ink);
+}
+
+.hero h1,
+.world-hero h1,
+.project-hero h1,
+.coding-hero h1 {
+    display: inline-block;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: linear-gradient(100deg, transparent 1%, var(--nb-hl) 3%, var(--nb-hl) 95%, transparent 98%) 0 85% / 100% 42% no-repeat;
+    padding: 0 6px;
+    transform: rotate(-1deg);
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+}
+
+/* 標題旁的紅筆註記 */
+.hero h1::after {
+    content: '← 我的筆記！';
+    position: absolute;
+    margin-left: 18px;
+    margin-top: 0.4em;
+    font-family: 'Caveat', 'LXGW WenKai TC', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--nb-red);
+    transform: rotate(-6deg);
+    white-space: nowrap;
+}
+
+.hero-quote {
+    border-left: 3px solid var(--nb-red);
+    border-radius: 0 0 0 6px;
+    font-size: 1.05rem;
+}
+
+.hero-subtitle-top {
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--nb-red);
+}
+
+/* 按鈕：手畫的框 */
+.btn-ink,
+.btn-outline {
+    border: 2px solid var(--border-ink);
+    border-radius: var(--wobble);
+    font-family: 'LXGW WenKai TC', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-ink:hover {
+    transform: rotate(-2deg) translateY(-2px);
+    box-shadow: 3px 4px 0 var(--nb-hl);
+}
+
+.btn-outline {
+    border-radius: var(--wobble-2);
+    background-color: var(--surface-paper);
+}
+
+.btn-outline:hover {
+    transform: rotate(2deg) translateY(-2px);
+    background-color: var(--nb-hl-green);
+}
+
+/* 章節標題：螢光筆劃過 + 波浪分隔線 */
+.section-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    padding: 0 6px;
+    background: linear-gradient(101deg, transparent 1%, var(--nb-hl-green) 3%, var(--nb-hl-green) 96%, transparent 99%) 0 90% / 100% 45% no-repeat;
+}
+
+.section-divider {
+    height: 8px;
+    background-color: var(--muted-ink);
+    -webkit-mask: var(--wave) repeat-x center / 60px 8px;
+    mask: var(--wave) repeat-x center / 60px 8px;
+}
+
+/* 標籤：手寫圈起來的字 */
+.tag-item {
+    background-color: transparent;
+    color: var(--ink-black);
+    border: 1.5px solid var(--border-ink);
+    border-radius: var(--wobble);
+    padding: 1px 10px;
+    font-size: 0.85rem;
+}
+
+.tag-item:nth-child(even) {
+    border-radius: var(--wobble-2);
+    transform: rotate(1.5deg);
+}
+
+.tag-item:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+/* 卡片：手畫框 + 紙膠帶，微微歪斜 */
+.projects-grid {
+    gap: 30px;
+}
+
+.project-card,
+.contact-box {
+    position: relative;
+    border: 2px solid var(--border-ink);
+    border-radius: var(--wobble);
+    box-shadow: 4px 5px 0 -1px var(--soft-paper), 4px 5px 0 1px var(--muted-ink);
+    background-color: var(--surface-paper);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:nth-child(odd) {
+    transform: rotate(-0.6deg);
+}
+
+.project-card:nth-child(even) {
+    transform: rotate(0.8deg);
+    border-radius: var(--wobble-2);
+}
+
+.project-card::before,
+.contact-box::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 86px;
+    height: 24px;
+    margin-left: -43px;
+    background-color: var(--nb-tape);
+    border-left: 2px dotted rgba(0, 0, 0, 0.08);
+    border-right: 2px dotted rgba(0, 0, 0, 0.08);
+    transform: rotate(-3deg);
+}
+
+.project-card:nth-child(even)::before {
+    transform: rotate(4deg);
+    left: 30%;
+}
+
+.project-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 6px 8px 0 -1px var(--nb-hl), 6px 8px 0 1px var(--border-ink);
+}
+
+.project-num {
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--nb-red);
+}
+
+.project-card h3 {
+    border-bottom: none;
+    font-size: 1.2rem;
+}
+
+.project-link::after {
+    content: '→';
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+    color: var(--ink-black);
+    background: linear-gradient(100deg, transparent 1%, var(--nb-hl) 3%, var(--nb-hl) 96%, transparent 99%) bottom / 100% 50% no-repeat;
+}
+
+/* 關於我：拍立得照片 + 紙膠帶 + 紅筆註記 */
+.about-sidebar {
+    position: relative;
+    border-left: 2px dashed var(--muted-ink);
+}
+
+.about-sidebar::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 40%;
+    z-index: 1;
+    width: 80px;
+    height: 22px;
+    background-color: var(--nb-tape);
+    transform: rotate(-8deg);
+}
+
+.about-sidebar::after {
+    content: '這是我 ↑';
+    position: absolute;
+    top: 250px;
+    right: -14px;
+    font-family: 'Caveat', 'LXGW WenKai TC', cursive;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--nb-red);
+    transform: rotate(-8deg);
+}
+
+.profile-photo {
+    border: none;
+    padding: 8px 8px 30px;
+    background-color: #fffefa;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.25);
+    transform: rotate(2.5deg);
+}
+
+.sidebar-title {
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--nb-red);
+}
+
+.certification-list li::marker,
+.experience-list li::marker {
+    content: '✓ ';
+    color: var(--nb-red);
+}
+
+/* 表格、照片 */
+.problem-directory {
+    border-top: 2px solid var(--border-ink);
+}
+
+.directory-row {
+    border-bottom: 1.5px dashed var(--muted-ink);
+}
+
+.directory-heading,
+.directory-status {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+}
+
+.directory-status {
+    color: var(--nb-red);
+}
+
+.photo-frame,
+.photo-placeholder {
+    border: 2px solid var(--border-ink);
+    border-radius: var(--wobble);
+}
+
+.photo-placeholder:nth-child(even) {
+    border-radius: var(--wobble-2);
+}
+
+.photo-placeholder {
+    background: repeating-linear-gradient(-45deg, transparent 0 9px, var(--nb-dot) 9px 10px), var(--surface-paper);
+}
+
+.photo-placeholder span,
+.photo-frame figcaption span {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+/* 聯絡 */
+.contact-box h3 {
+    display: inline-block;
+    padding: 0 6px;
+    background: linear-gradient(100deg, transparent 1%, var(--nb-hl) 3%, var(--nb-hl) 96%, transparent 99%) bottom / 100% 45% no-repeat;
+}
+
+.social-link {
+    border: 2px solid var(--border-ink);
+    border-radius: 50% 45% 55% 48% / 48% 55% 45% 52%;
+}
+
+.social-link:hover {
+    background-color: var(--nb-hl);
+    color: var(--ink-black);
+    transform: rotate(-8deg);
+}
+
+footer {
+    position: relative;
+    border-top: none;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 8px;
+    background-color: var(--border-ink);
+    -webkit-mask: var(--wave) repeat-x center / 60px 8px;
+    mask: var(--wave) repeat-x center / 60px 8px;
+}
+
+@media (max-width: 980px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero h1::after,
+    .about-sidebar::after {
+        display: none;
+    }
+
+    .about-sidebar {
+        border-left: none;
+    }
+}

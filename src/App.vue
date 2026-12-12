@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount } from 'vue';
 import SiteFooter from './components/SiteFooter.vue';
 import PixelCats from './components/PixelCats.vue';
+import NotebookDoodles from './components/NotebookDoodles.vue';
 
 // 點擊連結時的小動畫
 function onClick(event) {
@@ -18,6 +19,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClick));
 </script>
 
 <template>
+    <NotebookDoodles />
     <PixelCats />
     <RouterView :key="$route.path" />
     <SiteFooter />
