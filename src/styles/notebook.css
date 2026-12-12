@@ -17,7 +17,6 @@
     --nb-hl-green: rgba(120, 230, 160, 0.3);
     --nb-red: #ff8a7d;
     --nb-margin: rgba(255, 138, 125, 0.35);
-    --nb-tape: rgba(255, 240, 190, 0.22);
     --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
     --wobble-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
 }
@@ -35,7 +34,6 @@
     --nb-hl-green: #c3f0cf;
     --nb-red: #d6453d;
     --nb-margin: rgba(214, 69, 61, 0.35);
-    --nb-tape: rgba(255, 236, 170, 0.7);
 }
 
 html {
@@ -304,53 +302,29 @@ nav a:hover {
     transform: rotate(-1deg);
 }
 
-/* 卡片：手畫框 + 紙膠帶，微微歪斜 */
+/* 卡片：乾淨的手畫框，不歪、不貼膠帶 */
 .projects-grid {
-    gap: 30px;
+    gap: 26px;
 }
 
 .project-card,
 .contact-box {
     position: relative;
-    border: 2px solid var(--border-ink);
+    border: 1.5px solid var(--border-ink);
     border-radius: var(--wobble);
-    box-shadow: 4px 5px 0 -1px var(--soft-paper), 4px 5px 0 1px var(--muted-ink);
+    box-shadow: none;
     background-color: var(--surface-paper);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.project-card:nth-child(odd) {
-    transform: rotate(-0.6deg);
+    transition: transform 0.2s, border-color 0.2s;
 }
 
 .project-card:nth-child(even) {
-    transform: rotate(0.8deg);
     border-radius: var(--wobble-2);
 }
 
-.project-card::before,
-.contact-box::before {
-    content: '';
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    width: 86px;
-    height: 24px;
-    margin-left: -43px;
-    background-color: var(--nb-tape);
-    border-left: 2px dotted rgba(0, 0, 0, 0.08);
-    border-right: 2px dotted rgba(0, 0, 0, 0.08);
-    transform: rotate(-3deg);
-}
-
-.project-card:nth-child(even)::before {
-    transform: rotate(4deg);
-    left: 30%;
-}
-
 .project-card:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 6px 8px 0 -1px var(--nb-hl), 6px 8px 0 1px var(--border-ink);
+    transform: translateY(-3px);
+    box-shadow: none;
+    border-color: var(--nb-red);
 }
 
 .project-num {
@@ -378,18 +352,6 @@ nav a:hover {
 .about-sidebar {
     position: relative;
     border-left: 2px dashed var(--muted-ink);
-}
-
-.about-sidebar::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: 40%;
-    z-index: 1;
-    width: 80px;
-    height: 22px;
-    background-color: var(--nb-tape);
-    transform: rotate(-8deg);
 }
 
 .about-sidebar::after {
@@ -578,12 +540,6 @@ footer::before {
     .about-sidebar {
         border-left: none;
         border-top: 2px dashed var(--muted-ink);
-    }
-
-    .about-sidebar::before {
-        left: 50%;
-        margin-left: -40px;
-        top: 12px;
     }
 
     .profile-photo {
