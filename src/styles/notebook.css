@@ -302,29 +302,35 @@ nav a:hover {
     transform: rotate(-1deg);
 }
 
-/* 卡片：乾淨的手畫框，不歪、不貼膠帶 */
+/* 卡片：無框筆記條目，左邊一條紅線，底下虛線分隔 */
 .projects-grid {
-    gap: 26px;
+    gap: 8px 40px;
 }
 
 .project-card,
 .contact-box {
     position: relative;
-    border: 1.5px solid var(--border-ink);
-    border-radius: var(--wobble);
+    border: none;
+    border-radius: 0;
     box-shadow: none;
-    background-color: var(--surface-paper);
-    transition: transform 0.2s, border-color 0.2s;
+    background: transparent;
 }
 
-.project-card:nth-child(even) {
-    border-radius: var(--wobble-2);
+.project-card {
+    padding: 18px 4px 24px 22px;
+    border-left: 3px solid var(--nb-red);
+    border-bottom: 2px dashed var(--muted-ink);
+    transition: border-color 0.2s, background-color 0.2s;
 }
 
 .project-card:hover {
-    transform: translateY(-3px);
-    box-shadow: none;
-    border-color: var(--nb-red);
+    border-left-color: var(--ink-black);
+    background-color: var(--soft-paper);
+}
+
+.contact-box {
+    border-top: 2px dashed var(--muted-ink);
+    border-bottom: 2px dashed var(--muted-ink);
 }
 
 .project-num {
