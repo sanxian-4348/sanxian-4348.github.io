@@ -34,7 +34,7 @@ const contactNumber = sections.length + 2;
     </header>
 
     <section class="hero">
-        <h1>{{ hero.title }}</h1>
+        <h1>{{ t(hero.title) }}</h1>
         <div class="hero-quote">
             {{ hero.quote }}<br>
             {{ t(hero.greeting) }}

@@ -4,6 +4,9 @@
  * 進站時一筆一筆畫出來（電阻、LED、火焰、小機器人、公式…），之後偶爾輕輕晃動。
  * 只放在內容兩側的空白處，螢幕太窄時不顯示；「減少動態效果」時直接顯示畫好的樣子。
  */
+import { useLanguage } from '../composables/useLanguage.js';
+
+const { t: tr } = useLanguage();
 const doodles = [
     {
         // 電阻
@@ -18,7 +21,7 @@ const doodles = [
             'M45 104 C18 98 10 70 26 48 C30 60 36 64 42 58 C40 40 46 22 60 8 C58 30 78 46 78 70 C78 90 64 104 45 104 Z',
             'M46 98 C34 94 32 80 40 70 C42 78 48 80 50 74 C50 66 54 60 58 56 C60 70 66 78 62 88 C60 94 54 98 46 98 Z',
         ],
-        texts: [{ x: 14, y: 22, t: '火舞!' }],
+        texts: [{ x: 14, y: 22, t: { zh: '火舞!', en: 'fire!' } }],
     },
     {
         // V = IR
@@ -83,7 +86,7 @@ const doodles = [
                 :x="t.x"
                 :y="t.y"
                 :class="{ big: t.big }"
-            >{{ t.t }}</text>
+            >{{ tr(t.t) }}</text>
         </svg>
     </div>
 </template>

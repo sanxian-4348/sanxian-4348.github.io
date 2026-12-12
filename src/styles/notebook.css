@@ -506,3 +506,12 @@ footer::before {
         border-left: none;
     }
 }
+
+/* 英文模式的紅筆註記 */
+html:lang(en) .hero h1::after {
+    content: '← my notes!';
+}
+
+html:lang(en) .about-sidebar::after {
+    content: "that's me ↑";
+}

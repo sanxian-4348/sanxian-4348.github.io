@@ -15,7 +15,7 @@ export const nav = [
 ];
 
 export const hero = {
-    title: '程長日誌',
+    title: { zh: '程長日誌', en: 'Code & Growth Log' },
     quote: '「Developer & Hardware Engineer 紀錄專案作品與技術成長」',
     greeting: { zh: '你好，我是 Sanxian', en: 'Hello, I am Sanxian.' },
 };
