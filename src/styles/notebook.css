@@ -123,7 +123,9 @@ footer {
 .intro-brand {
     font-family: 'Caveat', cursive;
     font-weight: 700;
-    font-size: 6rem;
+    /* 依螢幕寬度縮放，手機上也能一行放下 */
+    font-size: clamp(3rem, 17vw, 6rem);
+    white-space: nowrap;
     letter-spacing: 0.04em;
     border-right-width: 3px;
     border-radius: 2px;
